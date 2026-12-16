@@ -1,6 +1,6 @@
+// Usa la plantilla mini, que esta en min.h
 #include <iostream>
-#include "min.h" // mi archivo, con comillas
-
+#include "min.h"        // mi archivo va con comillas
 using namespace std;
 
 int main()
@@ -8,16 +8,10 @@ int main()
     int i = 8, j = 3, k;
     double u = 2.5, v = 7.1, w;
 
-    k = mini(i, j);     // T = int
-    w = mini(u, v);     // T = double
+    k = mini(i, j);     // T = int: C++ crea mini para int
+    w = mini(u, v);     // T = double: C++ crea mini para double
 
     cout << k << endl;
     cout << w << endl;
     return 0;
 }
-
-
-/*Estas dos llamadas a min harán que C++ genere dos funciones plantilla con los siguientes
-prototipos: 
-int min(const int a, const int b);
-double min(const double a, const double b);*/

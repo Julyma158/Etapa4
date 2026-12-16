@@ -4,6 +4,7 @@
 #include <iostream>
 using namespace std;
 
+// Sirve para ver cuando nace y cuando muere un objeto
 template <class T>
 class Caja
 {
@@ -12,25 +13,25 @@ private:
     int tam;       // cuantos puestos tiene
 
 public:
-    Caja(int n);   // constructor
-    ~Caja();       // destructor
+    Caja(int n);   // constructor: se llama igual que la clase, sin tipo
+    ~Caja();       // destructor: lleva ~, sin tipo y sin parametros
     int getTam() const;
 };
 
-// constructor
+// constructor: se ejecuta solo, al crear el objeto
 template <class T>
 Caja<T>::Caja(int n)
 {
-    tam = n;
+    tam = n;               // lo que entra lo guardo en mi caja
     datos = new T[n];      // pide memoria
     cout << "nace la caja de " << tam << endl;
 }
 
-// destructor
+// destructor: se ejecuta solo, al terminar el main
 template <class T>
 Caja<T>::~Caja()
 {
-    delete[] datos;        // devuelve la memoria
+    delete[] datos;        // devuelve la memoria. Con [] porque se uso new[]
     cout << "muere la caja de " << tam << endl;
 }
 

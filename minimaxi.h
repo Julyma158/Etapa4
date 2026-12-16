@@ -1,20 +1,24 @@
 #ifndef MINIMAXI_H
 #define MINIMAXI_H
 
-template <class T> T maxi (T a, T b)
+// Devuelve el mayor de dos datos
+template <class T>          // va antes de CADA plantilla
+T maxi(T a, T b)
 {
     if (a > b)
-    return a;
+        return a;
     else
-    return b;
+        return b;
 }
 
-template <class T> T mini (T a, T b)
+// Devuelve el menor de dos datos
+template <class T>
+T mini(T a, T b)
 {
     if (a < b)
-    return a;
+        return a;
     else
-    return b;
+        return b;
 }
 
 #endif

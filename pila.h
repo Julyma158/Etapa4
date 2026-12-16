@@ -4,30 +4,35 @@
 #include <iostream>
 using namespace std;
 
+// Pila con dos parametros:
+//   T   = el tipo de los datos
+//   nE1 = cuantos caben. Si no lo digo, son 100
 template <class T, int nE1 = 100>
 class Pila
 {
 private:
-    T datos[nE1];        // nE1 es el tamano
-    int nElementos;      // cuantos hay ahora
+    T datos[nE1];        // nE1 es el tamano, no cambia
+    int nElementos;      // cuantos hay ahora, si cambia
 
 public:
-    Pila() : nElementos(0) {}
+    Pila() : nElementos(0) {}        // empieza vacia
     void Poner(T elem);
     T Quitar();
-    int num_elementos() const;
+    int num_elementos() const;       // const: solo miran, no cambian nada
     bool Vacia() const;
     bool Llena() const;
 };
+
+// Fuera de la clase cada metodo lleva: template, tipo y Pila<T, nE1>::
 
 // agregar un elemento
 template <class T, int nE1>
 void Pila<T, nE1>::Poner(T elem)
 {
-    if (nElementos < nE1)        // el libro dice >, esta mal
+    if (nElementos < nE1)            // cabe? (el libro dice >, esta mal)
     {
-        datos[nElementos] = elem;
-        nElementos++;
+        datos[nElementos] = elem;    // lo guardo en el puesto libre
+        nElementos++;                // ahora hay uno mas
     }
     else
         cout << "pila llena" << endl;
@@ -39,11 +44,11 @@ T Pila<T, nE1>::Quitar()
 {
     if (nElementos > 0)
     {
-        nElementos--;
-        return datos[nElementos];
+        nElementos--;                // primero bajo
+        return datos[nElementos];    // y ahi esta el ultimo
     }
     cout << "pila vacia" << endl;
-    return T();
+    return T();                      // tiene que devolver algo aunque falle
 }
 
 // cuantos hay
@@ -57,7 +62,7 @@ int Pila<T, nE1>::num_elementos() const
 template <class T, int nE1>
 bool Pila<T, nE1>::Vacia() const
 {
-    return nElementos == 0;
+    return nElementos == 0;          // la pregunta ya da true o false
 }
 
 // ya no cabe otro?

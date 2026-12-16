@@ -1,35 +1,36 @@
-// archivo PLANFUN.CPP
+// PLANFUN: la misma funcion escrita tres veces, SIN plantilla
+// Sirve para ver el problema: solo cambia el tipo
 #include <iostream>
 using namespace std;
 
-//datos enteros (int)
-int min (int a, int b)
-
+// para enteros
+int min(int a, int b)
 {
     if (a <= b)
-    return a;
-return b;
+        return a;
+    return b;      // si llego aqui, b era el menor
 }
 
-//datos largos
-long min (long a, long b)
+// para enteros largos
+long min(long a, long b)
 {
-    if (a<=b)
-return a;
-return b;
+    if (a <= b)
+        return a;
+    return b;
 }
 
-// datos double
+// para decimales
 double min(double a, double b)
 {
-    if(a<=b)
-    return a;
-return b;
+    if (a <= b)
+        return a;
+    return b;
 }
 
 int main()
 {
-    int ea = 1, eb=5;
+    // C++ escoge cual usar segun el tipo de los datos
+    int ea = 1, eb = 5;
     cout << "(int):" << min(ea, eb) << endl;
 
     long la = 10000, lb = 4000;
@@ -37,4 +38,6 @@ int main()
 
     double da = 423.654, db = 789.10;
     cout << "(double):" << min(da, db) << endl;
+
+    return 0;
 }
