@@ -4,22 +4,21 @@
 template <class T>
 T maximo(const T* v, int n)
 {
-    T mayor = 1;                 // empiezo con el primero
+    T mayor = v[0];              // empiezo con el primer dato
     for (int i = 1; i < n; i++)  // miro los demas
-        if (i > mayor)           // encontre uno mas grande?
-            mayor = v         // ese es el nuevo mayor
-    return mayor
+        if (v[i] > mayor)        // este dato es mas grande?
+            mayor = v[i];        // ese es el nuevo mayor
+    return mayor;
 }
 
 template <class T>
-T minimo( const T* v, int n)
+T minimo(const T* v, int n)
 {
-    T menor = 1;                 // empiezo con el primero
+    T menor = v[0];              // empiezo con el primer dato
     for (int i = 1; i < n; i++)  // miro los demas
-        if (i < menor)           // encontre uno mas grande?
-            menor = v         // ese es el nuevo mayor
-    return menor
+        if (v[i] < menor)        // este dato es mas pequeno?
+            menor = v[i];        // ese es el nuevo menor
+    return menor;
 }
-
 
 #endif
